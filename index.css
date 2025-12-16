@@ -1,26 +1,32 @@
 /*
 ==================================================
-        ملف CSS (النسخة المفصلة الأصلية + أيقونات التواصل في Footer)
+        ملف CSS (النسخة المُحدَّثة مع خلفية متدرجة متحركة: بنفسجي/أزرق/أبيض)
 ==================================================
 */
 
 /* --------------------
-    1. الأساسيات والخطوط ومتغيرات الألوان (مُحدَّث)
+    1. الأساسيات والخطوط ومتغيرات الألوان (مُحدَّث للخلفية الفاتحة/المتحركة)
 -------------------- */
 :root {
-    /* الألوان المستخدمة في التصميم الداكن الفيروزي */
-    --primary-color: #007bff; /* أزرق قياسي للأزرار */
-    --secondary-color: #1a1a1a; /* خلفية داكنة ثانوية */
-    --background-color: #0d0d0d; /* خلفية أساسية داكنة جداً */
-    --text-color: #e0e0e0; 
-    --highlight-color: #00e0ff; /* اللون الفيروزي المميز (Glow) */
-    --border-color: #2c2c2c;
-    --social-bg: #1f1f1f; /* خلفية أيقونات التواصل */
-    --social-gradient-start: #00bcd4; /* بداية التدرج (سماوي) */
-    --social-gradient-end: #007bff; /* نهاية التدرج (أزرق) */
+    /* الألوان الجديدة لثيم الأزرق/البنفسجي الفاتح والمتحرك */
+    --primary-color: #7b68ee; /* بنفسجي فاتح (Medium Slate Blue) */
+    --secondary-color: #ffffff15; 
+    --background-color: #f7f9ff; 
+    --text-color: #1a1a1a; /* لون النص الداكن */
+    --highlight-color: #4b0082; /* بنفسجي غامق/نيلي للعناصر الهامة */
+    --border-color: #e0e6f0; 
+    --social-bg: #ffffff;
+    --social-gradient-start: #7b68ee; /* بنفسجي */
+    --social-gradient-end: #0099ff; /* أزرق سماوي */
     --font-family: 'Cairo', sans-serif;
     --padding-section: 100px 0;
     --spacing-unit: 20px;
+
+    /* ألوان التدرج المتحرك الجديدة (بنفسجي، أزرق، أبيض متداخل) */
+    --gradient-color-1: #ffffff; /* أبيض نقي */
+    --gradient-color-2: #e0f2ff; /* أزرق سماوي فاتح جداً */
+    --gradient-color-3: #f0e6ff; /* بنفسجي فاتح (Lavender Blush) */
+    --gradient-color-4: #ccedff; /* أزرق ثلجي مضيء */
 }
 
 * {
@@ -35,13 +41,25 @@ html {
 
 body {
     font-family: var(--font-family);
-    background-color: var(--background-color);
     color: var(--text-color);
     line-height: 1.7;
     direction: rtl;
     text-align: right;
     overflow-x: hidden;
     min-height: 100vh;
+
+    /* تطبيق الخلفية المتداخلة المتحركة (تم التعديل هنا فقط لتطبيق الميزة) */
+    background: linear-gradient(-45deg, var(--gradient-color-1), var(--gradient-color-2), var(--gradient-color-3), var(--gradient-color-4));
+    background-size: 400% 400%; 
+    animation: gradientShift 20s ease infinite; /* زمن حركة أسرع قليلاً */
+}
+
+/* قاعدة الحركة (Animation Keyframes) - تم إضافتها لتطبيق الحركة */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    30% { background-position: 100% 50%; }
+    70% { background-position: 0% 50%; }
+    100% { background-position: 0% 50%; }
 }
 
 .container {
@@ -55,14 +73,19 @@ body {
 }
 
 .dark-bg {
-    background-color: var(--secondary-color);
+    /* تم التعديل هنا فقط لتناسب الخلفية المتحركة */
+    background-color: rgba(255, 255, 255, 0.9); /* خلفية بيضاء شفافة */
+    backdrop-filter: blur(10px); /* تأثير ضبابي لتعزيز التداخل */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border-color); 
 }
 
 /* --------------------
     2. الترويسات والنصوص
 -------------------- */
 h1, h2, h3, h4 {
-    color: #ffffff;
+    color: var(--text-color); /* تم تغيير اللون للأسود الداكن ليتناسب مع الخلفية الفاتحة */
     line-height: 1.2;
     font-weight: 900;
 }
@@ -77,7 +100,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     margin-bottom: 15px;
     position: relative;
     padding-bottom: 10px;
-    color: #ffffff;
+    color: var(--text-color); 
 }
 
 .section-title::after {
@@ -88,31 +111,31 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     transform: translateX(50%);
     width: 80px;
     height: 4px;
-    background-color: var(--highlight-color);
+    background-color: var(--primary-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
     border-radius: 2px;
 }
 
 .section-subtitle {
     text-align: center;
-    color: #a0a0a0;
+    color: #555; 
     font-size: 1.2rem;
     margin-bottom: 60px;
     font-weight: 400;
 }
 
 .highlight {
-    color: var(--highlight-color);
+    color: var(--highlight-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
     font-weight: 700;
 }
 
 .highlight-icon {
-    color: var(--highlight-color);
+    color: var(--primary-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
     margin-left: 10px;
 }
 
 .text-glow {
     /* تأثير توهج للنصوص الهامة */
-    text-shadow: 0 0 8px rgba(0, 224, 255, 0.6);
+    text-shadow: 0 0 10px rgba(123, 104, 238, 0.6); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
 }
 
 
@@ -122,7 +145,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 .btn {
     display: inline-block;
     padding: 15px 35px;
-    border-radius: 50px; /* شكل دائري أكثر احترافية */
+    border-radius: 50px; 
     text-decoration: none;
     font-weight: 700;
     transition: all 0.4s ease;
@@ -133,44 +156,47 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .btn-primary {
-    background-color: var(--primary-color);
+    background-color: var(--primary-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
     color: #ffffff;
-    box-shadow: 0 8px 15px rgba(0, 123, 255, 0.3);
+    box-shadow: 0 8px 15px rgba(123, 104, 238, 0.4); 
 }
 
 .btn-primary:hover {
     background-color: transparent;
-    border-color: var(--highlight-color);
-    color: var(--highlight-color);
-    box-shadow: 0 0 20px rgba(0, 224, 255, 0.4);
+    border-color: var(--highlight-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
+    color: var(--highlight-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
+    box-shadow: 0 0 20px rgba(123, 104, 238, 0.7);
     transform: translateY(-3px);
 }
 
 .btn-secondary {
-    background-color: var(--secondary-color);
+    background-color: #ffffff; 
     border-color: var(--border-color);
     color: var(--text-color);
     margin-right: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
 .btn-secondary:hover {
-    background-color: var(--background-color);
-    border-color: var(--highlight-color);
-    color: var(--highlight-color);
+    background-color: var(--gradient-color-3); 
+    border-color: var(--primary-color); /* تم تحديث اللون ليتوافق مع التدرج الجديد */
+    color: var(--text-color); 
     transform: translateY(-3px);
+    box-shadow: 0 8px 15px rgba(123, 104, 238, 0.2);
 }
 
 /* --------------------
     4. شريط التنقل (Navbar)
 -------------------- */
 .navbar {
-    background-color: var(--secondary-color);
+    background-color: rgba(255, 255, 255, 0.95); 
     padding: 20px 0;
     position: sticky;
     top: 0;
     z-index: 1000;
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px); 
 }
 
 .navbar .container {
@@ -183,25 +209,25 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     font-size: 1.8rem;
     font-weight: 900;
     text-decoration: none;
-    color: #ffffff;
+    color: var(--text-color); 
     display: flex;
     align-items: center;
     transition: color 0.3s;
 }
 
 .logo:hover {
-    color: var(--highlight-color);
-    text-shadow: 0 0 10px rgba(0, 224, 255, 0.4);
+    color: var(--primary-color);
+    text-shadow: 0 0 10px rgba(123, 104, 238, 0.4);
 }
 
 .logo-icon {
     font-size: 2.2rem;
     margin-left: 10px;
-    color: var(--highlight-color);
+    color: var(--primary-color); 
 }
 
 .nav-links a {
-    color: var(--text-color);
+    color: var(--text-color); 
     text-decoration: none;
     margin-right: 30px;
     font-size: 1.1rem;
@@ -217,12 +243,12 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     right: 0;
     width: 0;
     height: 3px;
-    background-color: var(--highlight-color);
+    background-color: var(--primary-color);
     transition: width 0.4s ease-out;
 }
 
 .nav-links a:hover {
-    color: var(--highlight-color);
+    color: var(--primary-color);
 }
 
 .nav-links a:hover::after {
@@ -264,14 +290,14 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 
 .subtitle {
     font-size: 1.2rem;
-    color: var(--highlight-color);
+    color: var(--highlight-color); 
     margin-bottom: 15px;
     letter-spacing: 1px;
 }
 
 .description {
     font-size: 1.15rem;
-    color: #a0a0a0;
+    color: #444; 
     margin-top: var(--spacing-unit);
     max-width: 600px;
 }
@@ -282,6 +308,11 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     height: auto;
     border-radius: 15px;
     object-fit: cover;
+    border: 3px solid var(--primary-color); 
+}
+
+.image-glow {
+     box-shadow: 0 0 20px 8px rgba(123, 104, 238, 0.4);
 }
 
 .hero-stats {
@@ -294,9 +325,9 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 
 .stat-item h3 {
     font-size: 3rem;
-    color: var(--highlight-color);
+    color: var(--highlight-color); 
     margin-bottom: 5px;
-    text-shadow: 0 0 15px rgba(0, 224, 255, 0.4);
+    text-shadow: 0 0 15px rgba(123, 104, 238, 0.6);
     transition: transform 0.3s;
 }
 
@@ -305,7 +336,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .stat-item p {
-    color: #a0a0a0;
+    color: #606060;
     font-size: 1rem;
     text-transform: uppercase;
 }
@@ -332,7 +363,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     right: 50%;
     transform: translateX(50%);
     width: 3px;
-    background-color: var(--border-color);
+    background-color: var(--primary-color); 
     height: 100%;
 }
 
@@ -340,7 +371,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     padding: 20px 0;
     position: relative;
     width: 50%;
-    transition: opacity 0.5s ease-out; /* للـ Animation إذا استخدمت JS */
+    transition: opacity 0.5s ease-out; 
 }
 
 .timeline-item:nth-child(odd) {
@@ -359,12 +390,12 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     position: absolute;
     width: 20px;
     height: 20px;
-    background-color: var(--highlight-color);
+    background-color: var(--primary-color);
     border-radius: 50%;
     top: 35px;
     z-index: 1;
-    border: 4px solid var(--secondary-color);
-    box-shadow: 0 0 10px rgba(0, 224, 255, 0.5);
+    border: 4px solid var(--gradient-color-1); 
+    box-shadow: 0 0 10px rgba(123, 104, 238, 0.5);
     transition: background-color 0.3s, transform 0.3s;
 }
 
@@ -377,17 +408,17 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .timeline-content {
-    background: var(--background-color);
+    background: #ffffff; 
     padding: 30px;
     border-radius: 12px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     border: 1px solid var(--border-color);
-    transition: border-color 0.3s,background.3s;
+    transition: border-color 0.3s, background 0.3s;
 }
 
 .timeline-item:hover .timeline-content {
-    border-color: var(--highlight-color);
-    background: #151515;
+    border-color: var(--primary-color);
+    background: var(--gradient-color-2); 
 }
 
 .timeline-content h3 {
@@ -396,7 +427,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .timeline-content p {
-    color: #c0c0c0;
+    color: #333;
 }
 
 /* --------------------
@@ -410,24 +441,25 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .skill-category {
-    background-color: var(--background-color);
+    background-color: #ffffff; 
     padding: 40px;
     border-radius: 15px;
     border: 1px solid var(--border-color);
     flex: 1 1 40%;
     max-width: 550px;
     transition: transform 0.4s, box-shadow 0.4s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
 .skill-category:hover {
     transform: translateY(-8px);
-    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 224, 255, 0.15);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1), 0 0 20px rgba(123, 104, 238, 0.3);
 }
 
 .skill-category h3 {
     color: var(--highlight-color);
     margin-bottom: 25px;
-    border-bottom: 2px solid var(--highlight-color);
+    border-bottom: 2px solid var(--primary-color);
     padding-bottom: 10px;
     font-weight: 700;
 }
@@ -440,8 +472,8 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 
 .skill-tag {
     display: inline-block;
-    background-color: var(--border-color);
-    color: var(--text-color);
+    background-color: #f0f0f5; 
+    color: #333;
     padding: 10px 20px;
     border-radius: 50px;
     font-size: 1rem;
@@ -452,7 +484,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 .skill-tag:hover {
     background-color: var(--primary-color);
     color: #ffffff;
-    border-color: var(--highlight-color);
+    border-color: var(--primary-color);
 }
 
 /* --------------------
@@ -465,16 +497,17 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .project-card {
-    background-color: var(--background-color);
+    background-color: #ffffff; 
     border-radius: 15px;
     overflow: hidden;
     border: 1px solid var(--border-color);
     transition: transform 0.4s ease, box-shadow 0.4s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
 }
 
 .project-card:hover {
     transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 224, 255, 0.25);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2), 0 0 30px rgba(123, 104, 238, 0.4);
 }
 
 .project-card img {
@@ -500,7 +533,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .project-info p {
-    color: #c0c0c0;
+    color: #333;
     font-size: 1rem;
 }
 
@@ -510,18 +543,18 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .project-tags .tag {
-    background-color: #333;
+    background-color: #f0f0f5;
     padding: 7px 12px;
     border-radius: 5px;
     font-size: 0.85rem;
-    color: #ffffff;
+    color: #333;
     margin-left: 8px;
 }
 
 .project-link {
     display: inline-flex;
     align-items: center;
-    color: var(--highlight-color);
+    color: var(--primary-color);
     text-decoration: none;
     font-weight: 700;
     transition: margin-right 0.3s;
@@ -532,6 +565,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 .project-link:hover {
     margin-right: 5px;
+    color: var(--highlight-color);
 }
 .project-link:hover i {
     transform: translateX(-5px);
@@ -553,21 +587,22 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .info-item {
-    background-color: var(--secondary-color);
+    background-color: #ffffff; 
     padding: 25px;
     border-radius: 10px;
     margin-bottom: 25px;
-    border-right: 5px solid var(--highlight-color);
+    border-right: 5px solid var(--primary-color);
     transition: all 0.3s;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
 }
 
 .info-item:hover {
     transform: translateX(-15px);
-    box-shadow: 0 0 15px rgba(0, 224, 255, 0.3);
+    box-shadow: 0 0 15px rgba(123, 104, 238, 0.5);
 }
 
 .info-item h4 {
-    color: #ffffff;
+    color: var(--text-color);
     margin-bottom: 8px;
     font-size: 1.2rem;
     display: flex;
@@ -575,15 +610,15 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 }
 
 .info-item p {
-    color: #c0c0c0;
+    color: #333;
 }
 
 .contact-form-container {
-    background-color: var(--secondary-color);
+    background-color: #ffffff; 
     padding: 40px;
     border-radius: 15px;
     border: 1px solid var(--border-color);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
 }
 
 .contact-form-container h3 {
@@ -604,7 +639,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     padding: 18px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    background-color: var(--background-color);
+    background-color: #f7f9ff; 
     color: var(--text-color);
     font-family: var(--font-family);
     font-size: 1.05rem;
@@ -614,8 +649,8 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 .contact-form input:focus,
 .contact-form textarea:focus,
 .contact-form select:focus {
-    border-color: var(--highlight-color);
-    box-shadow: 0 0 0 4px rgba(0, 224, 255, 0.4); 
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(123, 104, 238, 0.4); 
     outline: none;
 }
 
@@ -629,35 +664,33 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     align-items: center;
     font-size: 1rem;
     cursor: pointer;
-    color: #c0c0c0;
+    color: #333;
 }
 
 .privacy-checkbox input[type="checkbox"] {
     width: 20px;
     height: 20px;
     margin-left: 10px;
-    accent-color: var(--highlight-color);
+    accent-color: var(--primary-color);
 }
 
 
 /* --------------------
-    10. أيقونات التواصل الاجتماعي (Social Icons) - تم نقل التنسيق إلى Footer
+    10. أيقونات التواصل الاجتماعي (Social Icons)
 -------------------- */
 
 .footer-social-container {
-    /* تنسيق خاص لقسم التواصل داخل الفوتر */
-    flex: 1; /* للسماح لها بأخذ مساحة أكبر في الفوتر */
+    flex: 1; 
 }
 
 .footer-social-container h4 {
-    color: var(--highlight-color);
+    color: var(--primary-color);
 }
 
 .social-icons {
     display: flex;
-    flex-wrap: wrap; /* للسماح للأيقونات بالنزول لسطر جديد على الجوال */
+    flex-wrap: wrap; 
     gap: 15px;
-    /* التوجيه في الفوتر قد يختلف حسب التصميم (هنا سنبقيها لليمين) */
     justify-content: flex-start; 
     margin-top: 15px;
 }
@@ -666,12 +699,12 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 45px; /* حجم أصغر قليلاً في الفوتر */
+    width: 45px; 
     height: 45px;
     border-radius: 50%;
     font-size: 1.5rem;
-    color: var(--text-color);
-    background-color: var(--social-bg);
+    color: #333; 
+    background-color: #f7f7f7; 
     transition: all 0.4s ease, border-color 0.4s;
     text-decoration: none;
     border: 2px solid var(--border-color);
@@ -679,10 +712,10 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 
 /* تطبيق التوهج والتدرج عند التحليق */
 .social-icon:hover {
-    background: linear-gradient(45deg, var(--social-gradient-start), var(--social-gradient-end));
+    background: linear-gradient(45deg, var(--social-gradient-start), var(--social-gradient-end)); 
     color: #ffffff;
-    transform: scale(1.15); /* زيادة حجم التحليق */
-    box-shadow: 0 0 20px 5px rgba(0, 224, 255, 0.5); /* توهج أقوى */
+    transform: scale(1.15);
+    box-shadow: 0 0 20px 5px rgba(123, 104, 238, 0.6); 
     border-color: transparent;
 }
 
@@ -690,8 +723,8 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 .social-icon.icon-twitter {
     background: linear-gradient(45deg, var(--social-gradient-start), var(--social-gradient-end));
     color: #ffffff;
-    border-color: var(--highlight-color);
-    box-shadow: 0 0 15px 3px rgba(0, 224, 255, 0.8); 
+    border-color: var(--primary-color);
+    box-shadow: 0 0 15px 3px rgba(123, 104, 238, 0.8); 
 }
 
 
@@ -699,10 +732,11 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     11. التذييل (Footer)
 -------------------- */
 .footer {
-    background-color: var(--background-color);
+    background-color: #ffffff; 
     padding: 60px 0 30px 0;
     border-top: 1px solid var(--border-color);
     text-align: right;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.05);
 }
 
 .footer-content {
@@ -718,27 +752,27 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
 
 .footer-brand p {
     font-size: 1rem;
-    color: #a0a0a0;
+    color: #606060;
 }
 
 .footer-links-group {
-    flex-shrink: 0; /* منع تقلص قسم الروابط السريعة */
+    flex-shrink: 0; 
 }
 
 .footer-links-group h4 {
     font-size: 1.4rem;
-    color: #ffffff;
+    color: var(--text-color);
     margin-bottom: 20px;
 }
 
 .footer-links-group ul li a {
-    color: #a0a0a0;
+    color: #606060;
     margin-bottom: 10px;
     font-size: 1rem;
 }
 
 .footer-links-group ul li a:hover {
-    color: var(--highlight-color);
+    color: var(--primary-color);
     padding-right: 5px;
 }
 
@@ -747,7 +781,7 @@ h3 { font-size: 1.8rem; margin-bottom: 10px; }
     padding-top: 30px;
     border-top: 1px solid var(--border-color);
     font-size: 0.95rem;
-    color: #a0a0a0;
+    color: #606060;
 }
 
 
